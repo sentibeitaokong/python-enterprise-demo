@@ -1,0 +1,53 @@
+[project]
+name = "python-enterprise-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sentibeitaokong", email = "1120996904@qq.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic-settings>=2.16.4",
+]
+
+[project.scripts]
+python-enterprise-demo = "python_enterprise_demo.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+
+# ==================== Ruff：代码规范 & 格式化 ====================
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W: 基础风格(PEP8)  F: 逻辑错误(未用导入/未定义变量)
+# I: 自动整理 import 顺序  B: 常见隐患(如可变默认参数!)  UP: 升级现代 Python 语法
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = ["E501"]   # 换行交给 ruff format 管，避免中文长注释误报
+
+# ==================== Pyright：静态类型检查 ====================
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"   # basic / standard / strict，企业常用 standard 起步
+venvPath = "."
+venv = ".venv"
+include = ["src", "tests"]
+
+# ==================== pytest：单元测试 & 覆盖率 ====================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 每次跑测试自动统计源码覆盖率，并直接标出“哪几行代码没被测到”
+addopts = "-v --cov=python_enterprise_demo --cov-report=term-missing"

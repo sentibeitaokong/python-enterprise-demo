@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# 本地密钥文件（绝对不能提交 Git！）
+.env
+.env.local
+
+# 工具缓存与测试覆盖率报告
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
