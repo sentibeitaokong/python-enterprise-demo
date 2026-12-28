@@ -8,3 +8,4 @@ class User:
     uid: int
     name: str
     role: str = "member"
+    bad_value: int = "oops"
